@@ -1,7 +1,8 @@
 # Django starter
 
 A [Django](https://www.djangoproject.com/) app with a PostgreSQL database, Gunicorn and
-WhiteNoise, ready to deploy on [StackBlaze](https://www.stackblaze.com).
+WhiteNoise, ready to deploy on [StackBlaze](https://www.stackblaze.com): the StackBlaze template
+builds this repo from its `Dockerfile` in your project.
 
 ```
 config/          settings, URLs, WSGI
@@ -32,13 +33,10 @@ python manage.py runserver      # http://localhost:8000
 1. Click **Use this template** on GitHub to get your own copy of this repo.
 2. Add your apps and models, then run `python manage.py makemigrations` and commit the
    migration files.
-3. Push. The **Build image** workflow publishes your image to
-   `ghcr.io/<your-account>/<your-repo>` (`<VERSION>` from the `VERSION` file, plus
-   `<VERSION>-<commit>`).
-4. On GitHub, open the package's settings and make it public (or keep it private and give
-   StackBlaze credentials for it).
-5. In StackBlaze, add a service from that Docker image with a PostgreSQL database, and set the
-   variables below. Migrations run on every start.
+3. Push to GitHub.
+4. In StackBlaze, add a service from your GitHub repository with a PostgreSQL database, and set
+   the variables below. StackBlaze builds it from the `Dockerfile`, and every push redeploys it.
+   Migrations run on every start.
 
 ## Configuration
 
