@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django starter</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <main class="wrap">
+    <p class="status"><span class="dot"></span> Django {{ django }} · Python {{ python }} · {{ database }}</p>
+    <h1>Your Django app is live.</h1>
+    <p class="lead">This page is a Django view and template, and the notes below come from the
+      database. Sign in to the admin to add your own.</p>
+
+    <section class="notes">
+      <div class="notes-head">
+        <h2>Notes</h2>
+        <a class="button" href="{% url 'admin:notes_note_add' %}">Add a note</a>
+      </div>
+      {% for note in notes %}
+        <article>
+          <h3>{{ note.title }}</h3>
+          {% if note.body %}<p>{{ note.body }}</p>{% endif %}
+          <time datetime="{{ note.created|date:'c' }}">{{ note.created|date:"M j, Y, H:i" }}</time>
+        </article>
+      {% empty %}
+        <p class="empty">No notes yet.</p>
+      {% endfor %}
+    </section>
+
+    <footer>
+      <a href="{% url 'admin:index' %}">Admin</a>
+      <a href="/health">/health</a>
+      <a href="https://docs.djangoproject.com/">Django docs</a>
+    </footer>
+  </main>
+</body>
+</html>
